@@ -1,0 +1,12 @@
+import sqlite3
+import pandas as pd
+
+conexion = sqlite3.connect("delitos.db")
+
+# Consultar todas las columnas
+df = pd.read_sql("SELECT * FROM delitos LIMIT 5", conexion)
+print("Columnas en la tabla:", df.columns.tolist())
+print(df)
+
+conexion.close()
+
